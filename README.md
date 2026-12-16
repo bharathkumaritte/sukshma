@@ -26,20 +26,22 @@ A Java full stack web application that manages the verification of measuring ins
 
 ## Screenshots
 
+## Screenshots
+
 ### Home
-![Home page](screenshots/home.png)
+![Home page](home.png.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](dashboard.png.png)
 
 ### Instrument Registration
-![Instrument registration form](screenshots/register-instrument.png)
+![Instrument registration form](register-instrument.png.png)
 
 ### Inspection Record
-![Inspection readings](screenshots/inspection.png.png)
+![Inspection readings](inspection.png.png)
 
 ### Certificates
-![Certificates list](screenshots/certificates.png)
+![Certificates list](certificates.png)
 
 ## Getting Started
 
