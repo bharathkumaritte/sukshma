@@ -1,4 +1,6 @@
-# Sukshma
+<p align="center"><img src="logo.svg" width="100" alt="Sukshma logo"></p>
+
+<h1 align="center">Sukshma</h1>
 
 **Online Instrument Verification and Certificate Portal**
 
