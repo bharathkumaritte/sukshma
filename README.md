@@ -36,7 +36,7 @@ A Java full stack web application that manages the verification of measuring ins
 ![Instrument registration form](screenshots/register-instrument.png)
 
 ### Inspection Record
-![Inspection readings](screenshots/inspection.png)
+![Inspection readings](screenshots/inspection.png.png)
 
 ### Certificates
 ![Certificates list](screenshots/certificates.png)
