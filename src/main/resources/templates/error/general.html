@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Action not completed')}"></head>
+<body>
+<header th:replace="~{fragments :: publicbar}"></header>
+<main>
+<div class="auth"><div class="auth-card">
+ <h1>This action could not be completed</h1>
+ <div class="alert alert-warn" style="margin-top:16px" th:text="${message}">Message</div>
+ <a class="btn btn-primary" th:href="@{/dashboard}">Go to dashboard</a>
+</div></div>
+</main>
+<footer class="foot pub-foot" th:replace="~{fragments :: foot}"></footer>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Register instrument')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('instruments')}"></aside>
+<main class="main">
+<div class="content">
+<div class="crumb"><a th:href="@{/customer/instruments}">Instruments</a></div>
+<header class="page-head"><div><h1>Register an instrument</h1><p>These details appear on the verification certificate.</p></div></header>
+<div class="alert alert-err form-panel" th:if="${error}" th:text="${error}">Error</div>
+<form class="panel form-panel" method="post" th:action="@{/customer/instruments}">
+ <section class="form-sec"><h2>Identification</h2>
+  <div class="form-grid">
+   <div class="field"><label for="name">Instrument name</label><input id="name" name="name" placeholder="Platform scale A" required></div>
+   <div class="field"><label for="type">Instrument type</label><input id="type" name="type" placeholder="Weighing scale, thermometer, pressure gauge" required></div>
+   <div class="field"><label for="serialNumber">Serial number</label><input id="serialNumber" name="serialNumber" required><span class="hint">Must be unique in the portal.</span></div>
+   <div class="field"><label for="purchaseDate">Purchase date</label><input id="purchaseDate" name="purchaseDate" type="date"></div>
+  </div></section>
+ <section class="form-sec"><h2>Specification</h2>
+  <div class="form-grid">
+   <div class="field"><label for="manufacturer">Manufacturer</label><input id="manufacturer" name="manufacturer"></div>
+   <div class="field"><label for="modelNumber">Model number</label><input id="modelNumber" name="modelNumber"></div>
+   <div class="field"><label for="measurementRange">Measurement range</label><input id="measurementRange" name="measurementRange" placeholder="0 to 100"></div>
+   <div class="field"><label for="unit">Unit</label><input id="unit" name="unit" placeholder="kg, °C, bar"></div>
+  </div></section>
+ <section class="form-sec"><h2>Where it is used</h2>
+  <div class="form-grid">
+   <div class="field span2"><label for="location">Location</label><input id="location" name="location" placeholder="Warehouse 2, packing line"></div>
+   <div class="field span2"><label for="description">Notes</label><textarea id="description" name="description"></textarea></div>
+  </div></section>
+ <div class="form-actions"><button class="btn btn-primary">Save instrument</button><a class="btn btn-ghost" th:href="@{/customer/instruments}">Cancel</a></div>
+</form>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

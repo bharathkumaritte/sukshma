@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Access denied')}"></head>
+<body>
+<header th:replace="~{fragments :: publicbar}"></header>
+<main>
+<div class="auth"><div class="auth-card">
+ <h1>You cannot open this page</h1>
+ <p class="muted">Your account role does not include this page. Use the menu to open a page for your role.</p>
+ <a class="btn btn-primary" th:href="@{/dashboard}">Go to dashboard</a>
+</div></div>
+</main>
+<footer class="foot pub-foot" th:replace="~{fragments :: foot}"></footer>
+</body></html>

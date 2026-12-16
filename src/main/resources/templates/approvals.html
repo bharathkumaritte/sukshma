@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Approvals')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('approvals')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head"><div><h1>Approvals</h1><p>Requests an officer has finished inspecting.</p></div></header>
+<div class="alert alert-ok" th:if="${param.approved}">Approved. The certificate has been issued.</div>
+<div class="alert alert-info" th:if="${param.rejected}">Request rejected and returned.</div>
+<section class="panel"><div class="table-wrap"><table class="table">
+ <thead><tr><th>Request</th><th>Customer</th><th>Instrument</th><th>Officer</th><th>Readings</th><th>Decision</th></tr></thead>
+ <tbody>
+  <tr th:each="r:${requests}">
+   <td class="mono" th:text="${r.requestNumber}">SVR-1</td><td th:text="${r.customer.fullName}">Customer</td><td th:text="${r.instrument.name}">Instrument</td>
+   <td th:text="${r.officer != null ? r.officer.fullName : '-'}">Officer</td>
+   <td><a class="btn btn-ghost btn-sm" th:href="@{/admin/requests/{id}/review(id=${r.id})}">Review</a></td>
+   <td><div class="stack">
+    <form method="post" th:action="@{/admin/approvals/{id}/approve(id=${r.id})}"><button class="btn btn-primary btn-sm">Approve and issue certificate</button></form>
+    <form class="inline-form" method="post" th:action="@{/admin/approvals/{id}/reject(id=${r.id})}"><input name="remarks" placeholder="Reason for rejecting" aria-label="Reason for rejecting" required><button class="btn btn-danger btn-sm">Reject</button></form>
+   </div></td>
+  </tr>
+  <tr th:if="${requests.isEmpty()}"><td colspan="6"><div class="empty"><strong>Nothing is waiting for approval</strong>Requests appear here after an officer sends them.</div></td></tr>
+ </tbody></table></div></section>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

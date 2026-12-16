@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Instrument verification')}"></head>
+<body>
+<header th:replace="~{fragments :: publicbar}"></header>
+<main>
+<section class="hero">
+ <div>
+  <h1>Verify. Track. Certify.</h1>
+  <p class="lead">Register your measuring instruments, follow every verification from request to certificate, and let anyone confirm that a certificate is genuine.</p>
+  <div class="actions">
+   <a class="btn btn-primary btn-lg" th:href="@{/register}">Create account</a>
+   <a class="btn btn-ghost btn-lg" th:href="@{/login}">Sign in</a>
+  </div>
+  <form class="check" th:action="@{/verify}" method="get">
+   <label for="number">Have a certificate? Check its number</label>
+   <div class="check-row"><input id="number" name="number" placeholder="SVC-3F9A12BC" autocomplete="off" required><button class="btn btn-ghost">Check certificate</button></div>
+  </form>
+ </div>
+ <figure class="sample" aria-label="Example verification record">
+  <figcaption><span>Example verification record</span><span class="pill pass">Approved</span></figcaption>
+  <dl>
+   <div><dt>Instrument</dt><dd>Platform scale</dd></div>
+   <div><dt>Measurement range</dt><dd class="num">0 to 100 kg</dd></div>
+   <div><dt>Serial number</dt><dd class="num">WS-2026-001</dd></div>
+   <div><dt>Certificate</dt><dd class="num">SVC-3F9A12BC</dd></div>
+  </dl>
+  <div class="table-wrap"><table class="table">
+   <thead><tr><th>Test point</th><th class="t-num">Reference</th><th class="t-num">Observed</th><th class="t-num">Error</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr><td>10 kg</td><td class="num t-num">10.0000</td><td class="num t-num">10.0020</td><td class="num t-num">+0.0020</td><td><span class="pill pass">Pass</span></td></tr>
+    <tr><td>50 kg</td><td class="num t-num">50.0000</td><td class="num t-num">49.9970</td><td class="num t-num">-0.0030</td><td><span class="pill pass">Pass</span></td></tr>
+    <tr><td>100 kg</td><td class="num t-num">100.0000</td><td class="num t-num">100.0040</td><td class="num t-num">+0.0040</td><td><span class="pill pass">Pass</span></td></tr>
+   </tbody></table></div>
+ </figure>
+</section>
+<section class="steps">
+ <h2>How a verification works</h2>
+ <ol>
+  <li><h3>Register the instrument</h3><p>Add its type, serial number and measurement range once.</p></li>
+  <li><h3>Request verification</h3><p>Choose the instrument and send the request to the admin.</p></li>
+  <li><h3>An officer inspects it</h3><p>Readings are compared with reference values and the tolerance.</p></li>
+  <li><h3>Approval and certificate</h3><p>After the admin approves, you download the PDF certificate.</p></li>
+ </ol>
+</section>
+</main>
+<footer class="foot pub-foot" th:replace="~{fragments :: foot}"></footer>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Assign requests')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('assign')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head"><div><h1>Assign requests</h1><p>Give each verification request to an officer.</p></div></header>
+<div class="alert alert-ok" th:if="${param.assigned}">Officer assigned.</div>
+<div class="alert alert-warn" th:if="${officers.isEmpty()}">No officer accounts exist yet. Check that the application started without errors; the demo officer is created at startup.</div>
+<section class="panel"><div class="table-wrap"><table class="table">
+ <thead><tr><th>Request</th><th>Customer</th><th>Instrument</th><th>Progress</th><th>Officer</th><th>Assign</th></tr></thead>
+ <tbody>
+  <tr th:each="r:${requests}">
+   <td class="mono" th:text="${r.requestNumber}">SVR-1</td><td th:text="${r.customer.fullName}">Customer</td><td th:text="${r.instrument.name}">Instrument</td>
+   <td><span class="pips"><i th:each="n:${#numbers.sequence(1,5)}" th:classappend="${n le r.status.step} ? 'on'"></i></span><span class="pill" th:classappend="'st-' + ${r.status.name()}" th:text="${r.status.label}">Status</span></td>
+   <td th:text="${r.officer != null ? r.officer.fullName : 'Not assigned'}">Not assigned</td>
+   <td>
+    <form class="inline-form" method="post" th:if="${r.status.name() != 'PENDING_APPROVAL' and r.status.name() != 'CERTIFICATE_ISSUED' and r.status.name() != 'APPROVED'}" th:action="@{/admin/requests/{id}/assign(id=${r.id})}">
+     <select name="officerId" aria-label="Officer" required><option th:each="o:${officers}" th:value="${o.id}" th:text="${o.fullName}" th:selected="${r.officer != null and r.officer.id == o.id}">Officer</option></select>
+     <button class="btn btn-primary btn-sm" th:disabled="${officers.isEmpty()}">Assign</button>
+    </form>
+    <span class="muted" th:unless="${r.status.name() != 'PENDING_APPROVAL' and r.status.name() != 'CERTIFICATE_ISSUED' and r.status.name() != 'APPROVED'}">Locked</span>
+   </td>
+  </tr>
+  <tr th:if="${requests.isEmpty()}"><td colspan="6"><div class="empty"><strong>No verification requests yet</strong>A customer must submit one first.</div></td></tr>
+ </tbody></table></div></section>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

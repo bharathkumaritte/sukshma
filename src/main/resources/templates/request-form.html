@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('New request')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('request')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head"><div><h1>Request a verification</h1><p>Choose the instrument that needs to be verified.</p></div></header>
+<div class="panel form-panel" th:if="${instruments.isEmpty()}"><div class="empty"><strong>You have no instruments yet</strong>Register an instrument first, then come back to request its verification.<div style="margin-top:14px"><a class="btn btn-primary" th:href="@{/customer/instruments/new}">Register instrument</a></div></div></div>
+<form class="panel form-panel" method="post" th:action="@{/customer/requests}" th:unless="${instruments.isEmpty()}">
+ <section class="form-sec">
+  <div class="field"><label for="instrumentId">Instrument</label>
+   <select id="instrumentId" name="instrumentId" required><option value="">Select an instrument</option><option th:each="i:${instruments}" th:value="${i.id}" th:text="${i.name + ' (serial ' + i.serialNumber + ')'}">Instrument</option></select>
+   <span class="hint">The admin assigns an officer after you submit.</span></div>
+ </section>
+ <div class="form-actions"><button class="btn btn-primary">Submit request</button><a class="btn btn-ghost" th:href="@{/dashboard}">Cancel</a></div>
+</form>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

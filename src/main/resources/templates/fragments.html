@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${title} + ' | Sukshma'">Sukshma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<aside class="side" th:fragment="sidebar(active)">
+ <a class="brand" th:href="@{/dashboard}"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#0E7C6B"/><path d="M8 19V9m4 10v-5m4 5V9m4 10v-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Sukshma</span></a>
+ <nav class="nav" aria-label="Main">
+  <a th:href="@{/dashboard}" th:classappend="${active=='dashboard'} ? 'on'">Dashboard</a>
+  <th:block sec:authorize="hasRole('CUSTOMER')">
+   <a th:href="@{/customer/instruments}" th:classappend="${active=='instruments'} ? 'on'">Instruments</a>
+   <a th:href="@{/customer/requests/new}" th:classappend="${active=='request'} ? 'on'">New request</a>
+  </th:block>
+  <a sec:authorize="hasRole('OFFICER')" th:href="@{/officer/requests}" th:classappend="${active=='queue'} ? 'on'">Inspection queue</a>
+  <th:block sec:authorize="hasRole('ADMIN')">
+   <a th:href="@{/admin/requests}" th:classappend="${active=='assign'} ? 'on'">Assign requests</a>
+   <a th:href="@{/admin/approvals}" th:classappend="${active=='approvals'} ? 'on'">Approvals</a>
+  </th:block>
+  <a sec:authorize="hasAnyRole('CUSTOMER','ADMIN')" th:href="@{/certificates}" th:classappend="${active=='certificates'} ? 'on'">Certificates</a>
+ </nav>
+ <div class="me">
+  <div class="who"><strong sec:authentication="principal.fullName">User</strong><span class="role" sec:authentication="principal.role">ROLE</span></div>
+  <form th:action="@{/logout}" method="post"><button class="btn-quiet">Sign out</button></form>
+ </div>
+</aside>
+<header class="pubbar" th:fragment="publicbar">
+ <a class="brand" th:href="@{/}"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#0E7C6B"/><path d="M8 19V9m4 10v-5m4 5V9m4 10v-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Sukshma</span></a>
+ <nav>
+  <a sec:authorize="isAnonymous()" th:href="@{/login}">Sign in</a>
+  <a class="btn btn-primary btn-sm" sec:authorize="isAnonymous()" th:href="@{/register}">Create account</a>
+  <a class="btn btn-primary btn-sm" sec:authorize="isAuthenticated()" th:href="@{/dashboard}">Open dashboard</a>
+ </nav>
+</header>
+<footer class="foot" th:fragment="foot">Sukshma Tech. Demonstration prototype: certificates issued here are not statutory metrology certificates.</footer>
+</body></html>

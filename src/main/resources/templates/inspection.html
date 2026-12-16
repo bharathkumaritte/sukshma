@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Inspection')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('queue')}"></aside>
+<main class="main">
+<div class="content">
+<div class="crumb"><a sec:authorize="hasRole('OFFICER')" th:href="@{/officer/requests}">Inspection queue</a><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/approvals}">Approvals</a></div>
+<header class="page-head"><div><h1>Inspection record</h1><p class="mono" th:text="${vr.requestNumber}">SVR-1</p></div>
+ <span class="pill" th:classappend="'st-' + ${vr.status.name()}" th:text="${vr.status.label}">Status</span></header>
+<div class="alert alert-err" th:if="${vr.status.name()=='REJECTED'}">Rejected by the admin<span th:if="${vr.adminRemarks != null}">: </span><span th:text="${vr.adminRemarks}"></span></div>
+<section class="panel">
+ <ol class="track" aria-label="Request progress">
+  <li th:each="s,st : ${#strings.arraySplit('Submitted,Assigned,In progress,Pending approval,Certificate issued', ',')}" th:classappend="${vr.status.step > st.count} ? 'done' : (${vr.status.step == st.count} ? 'now')" th:text="${s}">Stage</li>
+ </ol>
+ <dl class="kv" style="border-top:1px solid var(--line)">
+  <div><dt>Instrument</dt><dd th:text="${vr.instrument.name}">Instrument</dd></div>
+  <div><dt>Type</dt><dd th:text="${vr.instrument.type}">Type</dd></div>
+  <div><dt>Serial number</dt><dd class="mono" th:text="${vr.instrument.serialNumber}">SN</dd></div>
+  <div><dt>Measurement range</dt><dd class="num" th:text="${(vr.instrument.measurementRange != null ? vr.instrument.measurementRange : '-') + ' ' + (vr.instrument.unit != null ? vr.instrument.unit : '')}">range</dd></div>
+  <div><dt>Customer</dt><dd th:text="${vr.customer.fullName}">Customer</dd></div>
+  <div><dt>Officer</dt><dd th:text="${vr.officer != null ? vr.officer.fullName : 'Not assigned'}">Officer</dd></div>
+ </dl>
+</section>
+<form class="panel" method="post" th:unless="${readOnly}" th:action="@{/officer/requests/{id}/readings(id=${vr.id})}">
+ <div class="panel-h"><h2>Add a reading</h2></div>
+ <div class="form-sec"><div class="form-grid">
+  <div class="field"><label for="testPoint">Test point</label><input id="testPoint" name="testPoint" placeholder="10 kg" required></div>
+  <div class="field"><label for="tolerance">Tolerance (plus or minus)</label><input id="tolerance" name="tolerance" type="number" min="0" step="any" required><span class="hint">Take it from the instrument's standard or procedure.</span></div>
+  <div class="field"><label for="referenceValue">Reference value</label><input id="referenceValue" name="referenceValue" type="number" step="any" required></div>
+  <div class="field"><label for="observedValue">Observed value</label><input id="observedValue" name="observedValue" type="number" step="any" required></div>
+  <div class="field span2"><label for="remarks">Remarks</label><input id="remarks" name="remarks"></div>
+  <div class="span2"><div id="preview" class="preview" aria-live="polite">Enter reference, observed and tolerance to preview the result.</div></div>
+ </div></div>
+ <div class="form-actions"><button class="btn btn-primary">Save reading</button></div>
+</form>
+<section class="panel">
+ <div class="panel-h"><h2>Recorded readings</h2><span class="muted" th:text="${readings.size() + (readings.size()==1 ? ' reading' : ' readings')}">0 readings</span></div>
+ <div class="table-wrap"><table class="table">
+  <thead><tr><th>Test point</th><th class="t-num">Reference</th><th class="t-num">Observed</th><th class="t-num">Error</th><th class="t-num">Tolerance</th><th>Result</th></tr></thead>
+  <tbody>
+   <tr th:each="x:${readings}">
+    <td th:text="${x.testPoint}">Point</td>
+    <td class="num t-num" th:text="${#numbers.formatDecimal(x.referenceValue,1,'NONE',4,'POINT')}">0</td>
+    <td class="num t-num" th:text="${#numbers.formatDecimal(x.observedValue,1,'NONE',4,'POINT')}">0</td>
+    <td class="num t-num" th:text="${(x.errorValue > 0 ? '+' : '') + #numbers.formatDecimal(x.errorValue,1,'NONE',4,'POINT')}">0</td>
+    <td class="num t-num" th:text="${#numbers.formatDecimal(x.tolerance,1,'NONE',4,'POINT')}">0</td>
+    <td><span class="pill" th:classappend="${x.withinTolerance} ? 'pass' : 'fail'" th:text="${x.withinTolerance} ? 'Pass' : 'Fail'">Pass</span></td>
+   </tr>
+   <tr th:if="${readings.isEmpty()}"><td colspan="6"><div class="empty"><strong>No readings recorded</strong>Add at least one reading before sending the request for approval.</div></td></tr>
+  </tbody></table></div>
+ <div class="form-actions" th:unless="${readOnly}"><form method="post" th:action="@{/officer/requests/{id}/submit(id=${vr.id})}"><button class="btn btn-primary">Send for approval</button></form></div>
+</section>
+<script>
+(function(){
+ var r=document.getElementById('referenceValue'),o=document.getElementById('observedValue'),t=document.getElementById('tolerance'),out=document.getElementById('preview');
+ if(!r||!o||!t||!out){return;}
+ function update(){
+  var a=parseFloat(r.value),b=parseFloat(o.value),c=parseFloat(t.value);
+  if(isNaN(a)||isNaN(b)||isNaN(c)){out.className='preview';out.textContent='Enter reference, observed and tolerance to preview the result.';return;}
+  var e=b-a,ok=Math.abs(e)<=c;
+  out.className='preview '+(ok?'ok':'bad');
+  out.textContent='Error '+(e>=0?'+':'')+e.toFixed(4)+' against a tolerance of '+c+': '+(ok?'within tolerance.':'outside tolerance.');
+ }
+ [r,o,t].forEach(function(el){el.addEventListener('input',update);});
+})();
+</script>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

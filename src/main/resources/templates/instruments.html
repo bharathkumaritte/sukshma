@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Instruments')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('instruments')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head">
+ <div><h1>Instruments</h1><p>Measuring instruments registered to your account.</p></div>
+ <a class="btn btn-primary" th:href="@{/customer/instruments/new}">Register instrument</a>
+</header>
+<div class="alert alert-ok" th:if="${param.created}">Instrument saved.</div>
+<section class="panel"><div class="table-wrap"><table class="table">
+ <thead><tr><th>Name</th><th>Type</th><th>Serial number</th><th>Manufacturer</th><th>Range</th><th>Location</th></tr></thead>
+ <tbody>
+  <tr th:each="i:${instruments}">
+   <td th:text="${i.name}">Name</td><td th:text="${i.type}">Type</td><td class="mono" th:text="${i.serialNumber}">SN</td>
+   <td th:text="${i.manufacturer != null and i.manufacturer != ''} ? ${i.manufacturer} : '-'">-</td>
+   <td class="num" th:text="${(i.measurementRange != null ? i.measurementRange : '') + ' ' + (i.unit != null ? i.unit : '')}">0-100 kg</td>
+   <td th:text="${i.location != null and i.location != ''} ? ${i.location} : '-'">-</td>
+  </tr>
+  <tr th:if="${instruments.isEmpty()}"><td colspan="6"><div class="empty"><strong>No instruments registered</strong>Register an instrument to request its verification.</div></td></tr>
+ </tbody></table></div></section>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

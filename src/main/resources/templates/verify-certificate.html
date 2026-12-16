@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Certificate check')}"></head>
+<body>
+<header th:replace="~{fragments :: publicbar}"></header>
+<main>
+<section class="record">
+ <th:block th:if="${certificate != null}">
+  <header>
+   <div><h1>Certificate check</h1><p class="muted num" style="margin:4px 0 0" th:text="${certificate.certificateNumber}">SVC-00000000</p></div>
+   <span class="pill" th:classappend="${certificate.revoked} ? 'fail' : 'pass'" th:text="${certificate.revoked} ? 'Revoked' : 'Valid record found'">Valid record found</span>
+  </header>
+  <dl>
+   <dt>Instrument</dt><dd th:text="${certificate.request.instrument.name}">Instrument</dd>
+   <dt>Serial number</dt><dd class="num" th:text="${certificate.request.instrument.serialNumber}">SN</dd>
+   <dt>Customer</dt><dd th:text="${certificate.request.customer.fullName}">Customer</dd>
+   <dt>Issue date</dt><dd th:text="${#temporals.format(certificate.issueDate,'dd MMM yyyy')}">01 Jan 2026</dd>
+  </dl>
+ </th:block>
+ <th:block th:if="${certificate == null}">
+  <header><h1>Certificate check</h1><span class="pill fail">Not found</span></header>
+  <div class="body"><p style="margin-top:0">No certificate matches this number. Check for typing mistakes and try again.</p>
+   <form class="check" style="border:0;margin:0;padding:0" th:action="@{/verify}" method="get"><div class="check-row"><input name="number" placeholder="SVC-3F9A12BC" autocomplete="off" required><button class="btn btn-primary">Check certificate</button></div></form></div>
+ </th:block>
+</section>
+</main>
+<footer class="foot pub-foot" th:replace="~{fragments :: foot}"></footer>
+</body></html>

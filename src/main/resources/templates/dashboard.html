@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('dashboard')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head">
+ <div><h1>Dashboard</h1><p>Welcome, <span th:text="${user.fullName}">User</span>.</p></div>
+ <a class="btn btn-primary" sec:authorize="hasRole('CUSTOMER')" th:href="@{/customer/instruments/new}">Register instrument</a>
+</header>
+<div class="alert alert-info" th:if="${user.role.name()=='CUSTOMER' and instruments.isEmpty()}">Register your first instrument to start a verification. <a th:href="@{/customer/instruments/new}">Register instrument</a></div>
+<section class="strip" aria-label="Summary">
+ <div th:if="${user.role.name()=='ADMIN'}"><b th:text="${totalUsers}">0</b><span>Users</span></div>
+ <div th:unless="${user.role.name()=='OFFICER'}"><b th:text="${instruments.size()}">0</b><span>Instruments</span></div>
+ <div><b th:text="${requests.size()}">0</b><span th:text="${user.role.name()=='OFFICER' ? 'Assigned requests' : 'Verification requests'}">Requests</span></div>
+ <div th:if="${user.role.name()=='ADMIN'}"><b th:text="${pending}">0</b><span>Awaiting approval</span></div>
+ <div th:unless="${user.role.name()=='OFFICER'}"><b th:text="${certificates.size()}">0</b><span>Certificates</span></div>
+</section>
+<section class="panel">
+ <div class="panel-h"><h2>Verification requests</h2><a class="btn btn-ghost btn-sm" sec:authorize="hasRole('CUSTOMER')" th:href="@{/customer/requests/new}">New request</a></div>
+ <div class="table-wrap"><table class="table">
+  <thead><tr><th>Request</th><th>Instrument</th><th>Progress</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+   <tr th:each="r:${requests}">
+    <td class="mono" th:text="${r.requestNumber}">SVR-1</td>
+    <td th:text="${r.instrument.name}">Instrument</td>
+    <td><span class="pips"><i th:each="n:${#numbers.sequence(1,5)}" th:classappend="${n le r.status.step} ? 'on'"></i></span><span class="pill" th:classappend="'st-' + ${r.status.name()}" th:text="${r.status.label}">Status</span></td>
+    <td th:text="${#temporals.format(r.createdAt,'dd MMM yyyy, HH:mm')}">date</td>
+    <td><a class="btn btn-primary btn-sm" th:if="${user.role.name()=='OFFICER'}" th:href="@{/officer/requests/{id}(id=${r.id})}">Open inspection</a><a class="btn btn-ghost btn-sm" th:if="${user.role.name()=='ADMIN'}" th:href="@{/admin/requests/{id}/review(id=${r.id})}">Review</a></td>
+   </tr>
+   <tr th:if="${requests.isEmpty()}"><td colspan="5"><div class="empty"><strong>No verification requests yet</strong><span th:text="${user.role.name()=='CUSTOMER'} ? 'Register an instrument, then create a request.' : (${user.role.name()=='OFFICER'} ? 'Requests appear here after the admin assigns them to you.' : 'Requests appear here after customers submit them.')">Nothing here yet.</span></div></td></tr>
+  </tbody></table></div>
+</section>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>

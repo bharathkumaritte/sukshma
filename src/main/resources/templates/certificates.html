@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Certificates')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('certificates')}"></aside>
+<main class="main">
+<div class="content">
+<header class="page-head"><div><h1>Certificates</h1><p>Issued after the admin approves a verification.</p></div></header>
+<section class="panel"><div class="table-wrap"><table class="table">
+ <thead><tr><th>Certificate</th><th>Request</th><th>Instrument</th><th>Issued</th><th></th></tr></thead>
+ <tbody>
+  <tr th:each="c:${certificates}">
+   <td class="mono" th:text="${c.certificateNumber}">SVC-0</td><td class="mono" th:text="${c.request.requestNumber}">SVR-0</td><td th:text="${c.request.instrument.name}">Instrument</td>
+   <td th:text="${#temporals.format(c.issueDate,'dd MMM yyyy')}">date</td>
+   <td><div class="inline-form"><a class="btn btn-primary btn-sm" th:href="@{/certificates/{id}/download(id=${c.id})}">Download PDF</a><a class="btn btn-ghost btn-sm" th:href="@{/certificates/verify/{n}(n=${c.certificateNumber})}">Public check</a></div></td>
+  </tr>
+  <tr th:if="${certificates.isEmpty()}"><td colspan="5"><div class="empty"><strong>No certificates yet</strong>A certificate is issued after your request is approved.</div></td></tr>
+ </tbody></table></div></section>
+</div>
+<footer th:replace="~{fragments :: foot}"></footer>
+</main>
+</div>
+</body></html>
